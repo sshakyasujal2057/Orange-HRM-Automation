@@ -5,7 +5,7 @@ class LoginPage {
     //locator methods or getter methods 
     //used to make sure username field is visible
     usernameInput() {
-        return cy.get('[name="username"]');
+        return cy.get('[name="username"]', {timeout: 20000});
     }
     //locator methods 
     //make sure that password field is visible 
@@ -19,8 +19,12 @@ class LoginPage {
     }
     //locator methods 
     errorMessage () {
-        return cy.get(".oxd-alert oxd-alert--error");
+        return cy.get(".oxd-alert.oxd-alert--error");
     }
+    //locator method: the red "Required" text under empty fields
+    requiredMessages() {
+    return cy.get(".oxd-input-field-error-message");
+}
 
     //action methods or setter methods
     enterUsername(username){
