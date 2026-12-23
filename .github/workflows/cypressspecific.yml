@@ -18,8 +18,8 @@ jobs:
         with:
           browser: chrome
           spec: |
-            cypress/e2e/login.cy.js
-            cypress/e2e/addToCart.cy.js
+            cypress/e2e/loginDDT.cy.js
+            cypress/e2e/LoginPagePOM.cy.js
 
       - name: Upload screenshots on failure
         if: failure()
