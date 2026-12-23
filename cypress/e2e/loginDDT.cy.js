@@ -1,6 +1,6 @@
-const LoginPage = require ("../support/Pages/dashboardPages");
+const LoginPage = require ("../support/Pages/loginPage");
     // Importing test data 
-const loginData = Cypress.expose("loginData");
+const loginData = Cypress.expose("credentials");
 
 describe ("login with DDT", () => {
 
