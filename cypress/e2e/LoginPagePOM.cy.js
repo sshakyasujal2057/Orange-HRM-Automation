@@ -12,7 +12,7 @@ it("log in with the successfull valid user", () =>{
   loginPage.usernameInput().should("be.visible");
   loginPage.enterPassword("admin123");
   loginPage.submit();
-  dashboardPage.assertloaded();
+  dashboardPage.assertLoaded();
   dashboardPage.assertMenuItems(["Admin", "PIM", "Leave", "Time", "Recruitment", "My Info", "Performance", "Dashboard", "Directory", "Maintenance", "Claim", "Buzz"]);
   dashboardPage.assertCards(["Time at Work", "My Actions", "Quick Launch", "Buzz Latest Posts", "Employees on Leave Today", "Employee Distribution by Sub Unit"]);
 });
