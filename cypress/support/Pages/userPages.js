@@ -1,5 +1,3 @@
-const { use } = require("chai");
-
 //User Management - Users
 class UserPage{
     //locator 
@@ -22,16 +20,21 @@ class UserPage{
     resetButton(){
         return cy.contains("button", "Reset");
     }
+    
     tableBodyRows(){
-        return cy.contains(".oxd-table-body.oxd-table-card");
+        return cy.get(".oxd-table-body .oxd-table-card");
     }
 
     rowwithUsername(username){
         return cy.contains("oxd-table-card", username);
     }
 
+    SuccessToastMessage(){
+        return cy.get(".oxd-toast");
+    }
+
     //using assertions to make sure the users page is displayed
-    assertloaded(){
+    assertLoaded(){
         cy.url({timeout : 10000}).should("include", "/admin/viewSystemUsers" );
         this.heading().should("be.visible");
         this.addButton().should("be.visible");
@@ -50,6 +53,10 @@ class UserPage{
     
     clickAddButton(){
         this.addButton().click();
+    }
+
+    clickEditButton(username){
+        this.rowwithUsername(username).find("..bi-pencil-fill").click();
     }
     
     //delete individual users
@@ -71,7 +78,7 @@ class UserPage{
 
     //verify various actions
     assertDataFound(username){
-        this.tableBodyRows().should("have.length", 3);
+        this.tableBodyRows().should("contain", username);
     }
 
     assetnoRecordsfound(){
@@ -80,6 +87,10 @@ class UserPage{
     
     assertUserGone(username){
         cy.contains('.oxd-table-card', username).should("not.exist");
+    }
+
+    assertSuccessMessage(message){
+        this.SuccessToastMessage().should("be.visible").and("contain.text", message);
     }
 
 }

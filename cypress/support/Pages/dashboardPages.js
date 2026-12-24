@@ -26,9 +26,19 @@ class DashboardPage {
         return cy.contains(".oxd-main-menu-item", name);
     }
 
+    //locator method to find the element containing Admin
+    adminMenu(){
+        return cy.contains(".oxd-main-menu-item", "Admin");
+    }
+
     //find and click any module of your choice
     clickModule(name){
         this.menuItems(name).click();
+    }
+
+    //action method
+    goToAdmin(){
+        this.adminMenu().click();
     }
 
     //reusable methods to confirm logins redirects here 
