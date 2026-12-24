@@ -97,6 +97,7 @@ class AddUser{
         this.selectUserStatus(status);
         this.enterUsername(username);
         this.enterPassword(password);
+        this.confirmPasswordInput().type(password);
         this.save();
     }
 

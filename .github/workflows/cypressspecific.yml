@@ -20,6 +20,8 @@ jobs:
           spec: |
             cypress/e2e/loginDDT.cy.js
             cypress/e2e/LoginPagePOM.cy.js
+            cypress/e2e/UsersPOM.js
+            cypress/e2e/Reusablemethods.cy.js
 
       - name: Upload screenshots on failure
         if: failure()

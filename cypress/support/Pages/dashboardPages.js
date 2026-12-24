@@ -42,7 +42,7 @@ class DashboardPage {
     }
 
     //reusable methods to confirm logins redirects here 
-    assertloaded(){
+    assertLoaded(){
         cy.url({timeout: 20000}).should("include", "/dashboard/index");
         this.dashboardheader().should("be.visible");
         this.sidebarMenu().should("be.visible");

@@ -26,7 +26,7 @@ class UserPage{
     }
 
     rowwithUsername(username){
-        return cy.contains("oxd-table-card", username);
+        return cy.contains(".oxd-table-card", username);
     }
 
     SuccessToastMessage(){
@@ -56,7 +56,7 @@ class UserPage{
     }
 
     clickEditButton(username){
-        this.rowwithUsername(username).find("..bi-pencil-fill").click();
+        this.rowwithUsername(username).find(".bi-pencil-fill").click();
     }
     
     //delete individual users

@@ -17,6 +17,8 @@ const createUser = (name) => {
     //keeping only name unique rest all same in terms of role, status, employeename , password
     adduserPage.addUser("ESS", "John Doe", "Enabled", name, "Test@12345");
     adduserPage.assertSaved(); //checking if it sucessfully saved
+    cy.url({timeout : 50000}).should("include", "/admin/viewSystemUsers");
+    userPage.assertLoaded()
 }
 
 const openOption = (tab, option, url) => {
@@ -121,13 +123,13 @@ it('delete multiple bulk records', () => {
 });
 
 it('Edit records', () => {
-     const name = `edit${Date.now()}`;
+  const name = `edit${Date.now()}`;
     createUser(name);
     userPage.searchUser(name);
     userPage.clickEditButton(name);
     adduserPage.selectUserStatus("Disabled");
     adduserPage.save();
-    adduserPage.assertSaved();
+    userPage.assertSuccessMessage("Successfully Updated");
 });
 })
 
